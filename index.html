@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthPilot AI - 智能健康管理与体检解读助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">HealthPilot AI 正在启动...</p>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 8v16M10 14h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>HealthPilot AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero">首页</a>
+        <a href="#module-info">健康信息</a>
+        <a href="#module-report">健康报告</a>
+        <a href="#module-exam">体检分析</a>
+        <a href="#module-final">管理方案</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero 区域 -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6z"/>
+        </svg>
+        AI 赋能 · 智能健康管理
+      </div>
+      <h1 class="hero-title">HealthPilot AI</h1>
+      <p class="hero-subtitle">让每个人拥有专属AI健康管理师</p>
+      <p class="hero-desc">智能健康管理与体检解读助手 · 基于人工智能的健康评估与个性化建议</p>
+      <button class="btn btn-primary btn-lg hero-cta" id="heroStartBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        立即开始健康评估
+      </button>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">7+</span>
+          <span class="stat-label">智能分析模块</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">AI</span>
+          <span class="stat-label">规则引擎驱动</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100</span>
+          <span class="stat-label">健康评分体系</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <!-- 模块1：个人健康信息 -->
+    <section id="module-info" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">个人健康信息</h2>
+          <p class="section-desc">填写基本信息，AI 将为您建立个人健康档案</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <form id="healthInfoForm" class="form-grid">
+          <div class="form-group">
+            <label for="age">年龄</label>
+            <input type="number" id="age" min="1" max="120" placeholder="请输入年龄" required>
+          </div>
+          <div class="form-group">
+            <label>性别</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="gender" value="male" checked> 男</label>
+              <label class="radio-label"><input type="radio" name="gender" value="female"> 女</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="height">身高 (cm)</label>
+            <input type="number" id="height" min="50" max="250" placeholder="如：170" required>
+          </div>
+          <div class="form-group">
+            <label for="weight">体重 (kg)</label>
+            <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="如：65" required>
+          </div>
+          <div class="form-group full-width">
+            <label>吸烟情况</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="smoking" value="none" checked> 不吸烟</label>
+              <label class="radio-label"><input type="radio" name="smoking" value="occasional"> 偶尔吸烟</label>
+              <label class="radio-label"><input type="radio" name="smoking" value="frequent"> 经常吸烟</label>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>饮酒情况</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="drinking" value="none" checked> 不饮酒</label>
+              <label class="radio-label"><input type="radio" name="drinking" value="occasional"> 偶尔饮酒</label>
+              <label class="radio-label"><input type="radio" name="drinking" value="frequent"> 经常饮酒</label>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>运动频率</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="exercise" value="none" checked> 几乎不运动</label>
+              <label class="radio-label"><input type="radio" name="exercise" value="light"> 每周1-2次</label>
+              <label class="radio-label"><input type="radio" name="exercise" value="active"> 每周3次以上</label>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>睡眠情况</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="sleep" value="short" checked> 小于6小时</label>
+              <label class="radio-label"><input type="radio" name="sleep" value="normal"> 6-8小时</label>
+              <label class="radio-label"><input type="radio" name="sleep" value="long"> 大于8小时</label>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="diseases">既往疾病（选填）</label>
+            <textarea id="diseases" rows="3" placeholder="如：高血压、糖尿病、脂肪肝等，无则留空"></textarea>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 模块2：健康目标 -->
+    <section id="module-goals" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">健康目标</h2>
+          <p class="section-desc">选择您希望达成的健康目标（支持多选）</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <div class="goal-grid" id="goalGrid">
+          <label class="goal-chip"><input type="checkbox" name="goal" value="fat-loss"><span class="goal-icon">🔥</span>减脂</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="muscle"><span class="goal-icon">💪</span>增肌</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="sleep"><span class="goal-icon">😴</span>改善睡眠</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="bp"><span class="goal-icon">❤️</span>控制血压</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="sugar"><span class="goal-icon">🩸</span>控制血糖</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="lipid"><span class="goal-icon">📊</span>控制血脂</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="maintain"><span class="goal-icon">✨</span>保持健康</label>
+          <label class="goal-chip"><input type="checkbox" name="goal" value="other"><span class="goal-icon">🎯</span>其他</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块3：初步健康报告 -->
+    <section id="module-report" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">生成初步健康报告</h2>
+          <p class="section-desc">AI 规则引擎综合分析您的健康信息，生成个性化评估报告</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <button class="btn btn-primary btn-block" id="generateReportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          生成初步健康报告
+        </button>
+        <div id="preliminaryReport" class="report-container hidden">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块4：体检结果分析 -->
+    <section id="module-exam" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon optional">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">进一步完善分析 <span class="optional-tag">可选</span></h2>
+          <p class="section-desc">如果您有体检结果，可以填写以下指标获得更精准分析</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <form id="examForm" class="form-grid">
+          <div class="form-group">
+            <label for="systolic">收缩压 (mmHg)</label>
+            <input type="number" id="systolic" min="60" max="250" placeholder="如：120">
+          </div>
+          <div class="form-group">
+            <label for="diastolic">舒张压 (mmHg)</label>
+            <input type="number" id="diastolic" min="40" max="150" placeholder="如：80">
+          </div>
+          <div class="form-group">
+            <label for="glucose">空腹血糖 (mmol/L)</label>
+            <input type="number" id="glucose" min="2" max="30" step="0.1" placeholder="如：5.6">
+          </div>
+          <div class="form-group">
+            <label for="cholesterol">总胆固醇 (mmol/L)</label>
+            <input type="number" id="cholesterol" min="2" max="15" step="0.1" placeholder="如：4.5">
+          </div>
+          <div class="form-group">
+            <label for="triglyceride">甘油三酯 (mmol/L)</label>
+            <input type="number" id="triglyceride" min="0.3" max="20" step="0.1" placeholder="如：1.5">
+          </div>
+          <div class="form-group">
+            <label for="alt">ALT (U/L)</label>
+            <input type="number" id="alt" min="0" max="500" placeholder="如：25">
+          </div>
+          <div class="form-group">
+            <label for="ast">AST (U/L)</label>
+            <input type="number" id="ast" min="0" max="500" placeholder="如：22">
+          </div>
+          <div class="form-group full-width">
+            <button type="button" class="btn btn-outline btn-block" id="uploadReportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              上传体检报告（开发中）
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 模块5：体检结果智能解读 -->
+    <section id="module-exam-analysis" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">体检结果智能解读</h2>
+          <p class="section-desc">AI 智能分析体检指标，解读潜在健康风险</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <button class="btn btn-primary btn-block" id="analyzeExamBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+          分析体检结果
+        </button>
+        <div id="examAnalysisReport" class="report-container hidden"></div>
+      </div>
+    </section>
+
+    <!-- 模块6：就医建议评估 -->
+    <section id="module-medical" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">就医建议评估</h2>
+          <p class="section-desc">基于综合分析，评估是否需要进一步就医</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <div id="medicalAdvice" class="medical-advice-container">
+          <div class="medical-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7z"/>
+            </svg>
+            <p>请先完成健康报告生成与体检分析，系统将自动评估就医建议</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块7：最终健康管理报告 -->
+    <section id="module-final" class="section module-section">
+      <div class="section-header">
+        <div class="section-icon highlight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="section-title">最终健康管理报告</h2>
+          <p class="section-desc">综合所有数据，生成完整 AI 健康管理方案</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <button class="btn btn-accent btn-block" id="generateFinalBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          生成最终健康管理方案
+        </button>
+        <div id="finalReport" class="report-container hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 8v16M10 14h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>HealthPilot AI</span>
+      </div>
+      <p class="footer-tagline">智能健康管理与体检解读助手</p>
+      <p class="footer-course">《人工智能基础》课程期末作品 · AI 赋能健康管理</p>
+      <div class="footer-disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>本工具仅用于健康教育与健康管理参考，不能替代专业医生诊断和医疗建议。如存在明显异常指标或身体不适，请及时前往正规医疗机构就诊。</p>
+      </div>
+      <p class="footer-copy">&copy; 2026 HealthPilot AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 弹窗 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
